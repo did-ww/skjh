@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>失控进化 - 专业游戏服务中心 | 护航·代练·BOSS讨伐</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== 顶部导航栏 ===== -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">🧬</span>
+        <span class="logo-text">失控<span class="accent">进化</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav-link active">首页</a>
+        <a href="#services" class="nav-link">服务项目</a>
+        <a href="#top-hitters" class="nav-link">王牌打手</a>
+        <a href="#how-it-works" class="nav-link">下单流程</a>
+        <a href="#reviews" class="nav-link">玩家评价</a>
+        <a href="#faq" class="nav-link">常见问题</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-cart" id="btnCart" onclick="toggleCart()">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="openOrderModal()">立即下单</button>
+        <button class="btn-menu" id="btnMenu" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 首页英雄区 ===== -->
+<section class="hero" id="home">
+  <canvas id="particleCanvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-badge">🔥 公测火爆进行中 · 日均 2000+ 订单</div>
+    <h1 class="hero-title">
+      失控进化<br>
+      <span class="hero-title-sub">专业游戏服务中心</span>
+    </h1>
+    <p class="hero-desc">
+      顶级打手天团，7×24小时在线接单<br>
+      进化护航 · BOSS讨伐 · 资源代刷 · 竞技上分<br>
+      <strong>安全高效，哈弗比赚不停！</strong>
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number" data-count="58620">0</span>
+        <span class="stat-label">已完成订单</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="12890">0</span>
+        <span class="stat-label">满意客户</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="326">0</span>
+        <span class="stat-label">认证打手</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="99.8">0</span>
+        <span class="stat-label">好评率 %</span>
+      </div>
+    </div>
+    <div class="hero-buttons">
+      <button class="btn btn-primary btn-lg pulse" onclick="scrollToSection('services')">
+        ⚡ 浏览服务项目
+      </button>
+      <button class="btn btn-outline btn-lg" onclick="openOrderModal()">
+        📋 快速下单
+      </button>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span>向下滚动</span>
+    <div class="scroll-mouse">
+      <div class="scroll-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 实时数据条 ===== -->
+<section class="live-ticker">
+  <div class="container">
+    <div class="ticker-wrap">
+      <div class="ticker-label">🔴 实时动态</div>
+      <div class="ticker-track" id="tickerTrack">
+        <!-- JS动态生成 -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 服务项目区 ===== -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">🎯 服务项目</h2>
+      <p class="section-desc">涵盖失控进化全玩法，总有一项适合你</p>
+    </div>
+    <div class="service-categories" id="serviceCategories">
+      <!-- JS动态生成 -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== 王牌打手 ===== -->
+<section class="top-hitters" id="top-hitters">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">⚔️ 王牌打手</h2>
+      <p class="section-desc">经过严格筛选与考核的精英玩家，确保每单服务品质</p>
+    </div>
+    <div class="hitters-grid" id="hittersGrid">
+      <!-- JS动态生成 -->
+    </div>
+    <div class="center-btn">
+      <button class="btn btn-outline" onclick="alert('打手招募中，请联系客服报名！')">🎖️ 成为打手 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 下单流程 ===== -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">📝 下单流程</h2>
+      <p class="section-desc">简单四步，轻松获取游戏服务</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-icon">🛒</div>
+        <h3>选择服务</h3>
+        <p>浏览服务项目，选择你需要的护航或代练内容</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-icon">💬</div>
+        <h3>联系客服</h3>
+        <p>添加客服微信/QQ，沟通具体需求与报价</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-icon">💰</div>
+        <h3>支付下单</h3>
+        <p>确认订单详情，通过安全渠道完成支付</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-number">04</div>
+        <div class="step-icon">🎮</div>
+        <h3>坐等完成</h3>
+        <p>打手立即上号/组队，高效完成并通知验收</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 玩家评价 ===== -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">💬 玩家评价</h2>
+      <p class="section-desc">来自真实玩家的反馈，口碑见证品质</p>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid">
+      <!-- JS动态生成 -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== 常见问题 ===== -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">❓ 常见问题</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <!-- JS动态生成 -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系客服浮条 ===== -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-content">
+        <h2>🚀 准备好在失控进化中称霸了吗？</h2>
+        <p>联系客服，立即开启你的进化之旅！新用户首单享9折优惠</p>
+      </div>
+      <div class="cta-buttons">
+        <button class="btn btn-primary btn-lg" onclick="openOrderModal()">📋 立即下单</button>
+        <button class="btn btn-outline btn-lg" onclick="openContactModal()">💬 联系客服</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">失控<span class="accent">进化</span></span>
+        <p>专业游戏服务中心<br>安全 · 高效 · 诚信 · 专业</p>
+      </div>
+      <div class="footer-links">
+        <h4>快速导航</h4>
+        <a href="#services">服务项目</a>
+        <a href="#top-hitters">王牌打手</a>
+        <a href="#how-it-works">下单流程</a>
+        <a href="#reviews">玩家评价</a>
+      </div>
+      <div class="footer-links">
+        <h4>服务类型</h4>
+        <a href="#">进化护航</a>
+        <a href="#">BOSS讨伐</a>
+        <a href="#">资源代刷</a>
+        <a href="#">竞技上分</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>🛰️ 微信：EvoHelper_888</p>
+        <p>🐧 QQ群：9527666</p>
+        <p>⏰ 客服时间：7×24小时</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 失控进化游戏服务中心 · 本站仅为玩家间服务撮合平台，与游戏官方无关</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 购物车侧边栏 ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 服务购物车</h3>
+    <button class="btn-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">购物车是空的，快去选购服务吧~</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>合计：</span>
+      <strong id="cartTotalPrice">¥0</strong>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="checkoutCart()">💳 立即结算</button>
+  </div>
+</aside>
+
+<!-- ===== 下单弹窗 ===== -->
+<div class="modal-overlay" id="orderModalOverlay" onclick="closeOrderModal()"></div>
+<div class="modal" id="orderModal">
+  <div class="modal-header">
+    <h3>📋 快速下单</h3>
+    <button class="btn-close" onclick="closeOrderModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <div class="form-group">
+        <label>服务类型 <span class="required">*</span></label>
+        <select id="orderService" required onchange="updateOrderPrice()">
+          <option value="">— 请选择服务 —</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>游戏区服 <span class="required">*</span></label>
+        <select id="orderServer" required>
+          <option value="">— 请选择区服 —</option>
+          <option value="s1">基因之源 S1</option>
+          <option value="s2">进化之地 S2</option>
+          <option value="s3">突变之渊 S3</option>
+          <option value="s4">适者生存 S4</option>
+          <option value="s5">基因之源 S5</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>游戏角色名 <span class="required">*</span></label>
+        <input type="text" id="orderCharName" placeholder="请输入角色名" required>
+      </div>
+      <div class="form-group">
+        <label>联系电话/微信 <span class="required">*</span></label>
+        <input type="text" id="orderContact" placeholder="手机号或微信号" required>
+      </div>
+      <div class="form-group">
+        <label>数量/时长</label>
+        <input type="number" id="orderQuantity" value="1" min="1" max="100" onchange="updateOrderPrice()">
+      </div>
+      <div class="form-group">
+        <label>补充说明</label>
+        <textarea id="orderNote" rows="3" placeholder="如有特殊需求请在此说明..."></textarea>
+      </div>
+      <div class="order-price-box">
+        <span class="price-label">预估价格：</span>
+        <span class="price-value" id="orderEstimatedPrice">¥0.00</span>
+        <span class="price-tip">（最终价格以客服确认为准）</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg">✅ 提交订单</button>
+      <p class="form-note">提交后客服将在5分钟内与您联系确认</p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== 联系客服弹窗 ===== -->
+<div class="modal-overlay" id="contactModalOverlay" onclick="closeContactModal()"></div>
+<div class="modal" id="contactModal">
+  <div class="modal-header">
+    <h3>💬 联系客服</h3>
+    <button class="btn-close" onclick="closeContactModal()">✕</button>
+  </div>
+  <div class="modal-body contact-modal-body">
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon">🛰️</div>
+        <h4>微信客服</h4>
+        <p class="contact-value">EvoHelper_888</p>
+        <button class="btn btn-sm btn-outline" onclick="copyText('EvoHelper_888')">📋 复制微信号</button>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">🐧</div>
+        <h4>QQ客服群</h4>
+        <p class="contact-value">9527666</p>
+        <button class="btn btn-sm btn-outline" onclick="copyText('9527666')">📋 复制群号</button>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">💬</div>
+        <h4>在线客服</h4>
+        <p class="contact-value">7×24小时在线</p>
+        <button class="btn btn-sm btn-primary" onclick="alert('客服已连接！请描述您的需求。')">💬 开始聊天</button>
+      </div>
+    </div>
+    <div class="contact-tip">
+      <p>⚠️ 温馨提示：请认准以上官方联系方式，谨防诈骗</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 成功提示 Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== 浮动客服按钮 ===== -->
+<div class="float-buttons">
+  <button class="float-btn float-btn-cart" onclick="toggleCart()" title="购物车">
+    🛒 <span class="float-cart-count" id="floatCartCount">0</span>
+  </button>
+  <button class="float-btn float-btn-contact" onclick="openContactModal()" title="联系客服">
+    💬
+  </button>
+  <button class="float-btn float-btn-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">
+    ⬆
+  </button>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
